@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import Image from 'next/image'
 import { buildSlides } from '@/lib/slides'
 import type { Portfolio as PortfolioData } from '@/lib/types'
 import { CaseSlide } from './case-slide'
@@ -19,6 +20,15 @@ export function Deck({ profile, cases }: PortfolioData) {
 
   const slide = slides[index]
   const images = slide.kind === 'case' ? slide.item.images : []
+  // Warm the first image of the next case while the visitor is viewing this slide.
+  // This deliberately avoids preloading every portfolio image up front.
+  const nextCase = slides
+    .slice(index + 1)
+    .concat(slides.slice(0, index + 1))
+    .find((candidate) => candidate.kind === 'case')
+  const nextCaseImage = nextCase?.kind === 'case' ? nextCase.item.images[0] : null
+  const nextLightboxImage =
+    lightbox !== null && images.length > 1 ? images[(lightbox + 1) % images.length] : null
   const jumpIndex = jumps.reduce((found, j, i) => (j.index <= index ? i : found), 0)
 
   const go = useCallback(
