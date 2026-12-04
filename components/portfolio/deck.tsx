@@ -86,6 +86,33 @@ export function Deck({ profile, cases }: PortfolioData) {
         </div>
       </div>
 
+      {nextCaseImage && (
+        <Image
+          src={nextCaseImage.src}
+          alt=""
+          width={nextCaseImage.width}
+          height={nextCaseImage.height}
+          loading="eager"
+          fetchPriority="low"
+          unoptimized
+          aria-hidden="true"
+          style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+        />
+      )}
+      {nextLightboxImage && (
+        <Image
+          src={nextLightboxImage.src}
+          alt=""
+          width={nextLightboxImage.width}
+          height={nextLightboxImage.height}
+          loading="eager"
+          fetchPriority="low"
+          unoptimized
+          aria-hidden="true"
+          style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+        />
+      )}
+
       <nav className="deck-controls" aria-label="Slides">
         <button className="nav-arrow" onClick={() => go(index - 1)} aria-label="Previous slide">
           <ArrowLeft size={22} strokeWidth={1.25} />
