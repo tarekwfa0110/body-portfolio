@@ -92,9 +92,9 @@ export function Deck({ profile, cases }: PortfolioData) {
           alt=""
           width={nextCaseImage.width}
           height={nextCaseImage.height}
+          sizes="(max-width: 800px) calc(100vw - 32px), 33vw"
           loading="eager"
           fetchPriority="low"
-          unoptimized
           aria-hidden="true"
           style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
         />
