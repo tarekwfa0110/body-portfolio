@@ -32,9 +32,8 @@ export function CaseSlide({
                 alt={`${item.title}, clinical view ${i + 1}`}
                 width={image.width}
                 height={image.height}
-                sizes="(max-width: 800px) 100vw, 33vw"
+                sizes="(max-width: 800px) calc(100vw - 32px), 33vw"
                 className="gallery-image"
-                unoptimized
               />
             </button>
           )
