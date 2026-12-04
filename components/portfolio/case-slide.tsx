@@ -34,6 +34,7 @@ export function CaseSlide({
                 height={image.height}
                 sizes="(max-width: 800px) 100vw, 33vw"
                 className="gallery-image"
+                unoptimized
               />
             </button>
           )
