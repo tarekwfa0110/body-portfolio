@@ -54,6 +54,7 @@ export function Lightbox({ title, images, index, onChange, onClose }: Props) {
         height={image.height}
         sizes="100vw"
         className="lightbox-image"
+        unoptimized
         onClick={(e) => e.stopPropagation()}
       />
       {count > 1 && (
